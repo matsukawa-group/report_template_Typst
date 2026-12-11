@@ -394,7 +394,9 @@
   body
 }
 
-//========== 参考文献の設定 ============
+// =================================================================
+// 参考文献の設定
+// =================================================================
 #import "@preview/enja-bib:0.1.0": *
 #import bib-setting-plain: *
 
@@ -424,7 +426,7 @@
   ("year", (" ","(",all-return, "%year-doubling)", ", ", ("author","title","journal", "volume", "number"), "%year-doubling).")),
   ("volume", (none, "", all-bold, "", "", (), ".")),
   ("number", (none, "(", all-return, ")", "", (), ").")),
-  ("pages", (none, ", ", page-set-without-p, ", ", "", (), ".")),
+  ("pages", ("", ", ", page-set-without-p, ", ", "", ("year",), ".")),
   ("note", (none, " (", all-return, "), ", "", (), ").")),
   ("doi", (none, "DOI: ", doi-link, "", "", (), ".")),
   ("url", (none, "", url-link-if-no-doi, "", ", ", (), ".")),
@@ -437,7 +439,7 @@
   ("year", (" ","(",all-return, "%year-doubling)", ", ", ("author","title","journal", "volume", "number"), "%year-doubling).")),
   ("volume", (none, "", all-bold, "", "", (), ".")),
   ("number", (none, "(", all-return, ")", "", (), ").")),
-  ("pages", (none, ", ", page-set-without-p, ", ", "", (), ".")),
+  ("pages", ("", ", ", page-set-without-p, ", ", "", ("year",), ".")),
   ("note", (none, " (", all-return, "), ", "", (), ").")),
   ("doi", (none, "DOI: ", doi-link, "", "", (), ".")),
   ("url", (none, "", url-link-if-no-doi, "", ", ", (), ".")),
@@ -445,6 +447,7 @@
 
 #let bibtex-book-en = (
   ("author", (none, "", author-set, "", ", ", (), ".")),
+  ("editor", (none, "", author-set, " ed.", ", ", (), ".")),
   ("title", (none, "\"", title-en, ",\"", " ", (), ".")),
   ("publisher", (none, "", all-emph, "", ", ", (), ".")),
   ("year", (" ","(",all-return, "%year-doubling)", ", ", ("author","title","publisher"), "%year-doubling).")),
@@ -457,6 +460,7 @@
 
 #let bibtex-book-ja = (
   ("author", (none, "", author-set, "", ", ", (), ".")),
+  ("editor", (none, "", author-set, "編", ", ", (), ".")),
   ("title", (none, "「", all-return, "」, ", " ", (), ".")),
   ("publisher", (none, "", all-return, "", ", ", (), ".")),
   ("year", (" ","(",all-return, "%year-doubling)", ", ", ("author","title","publisher"), "%year-doubling).")),
@@ -511,6 +515,7 @@
 
 #let bibtex-inbook-en = (
   ("author", (none, "", author-set, "", ", ", (), ".")),
+  ("editor", (none, "", author-set, " ed.", ", ", (), ".")),
   ("title", (none, "\"", title-en, ",\"", " ", (), ".")),
   ("publisher", (none, "", all-emph, "", ", ", (), ".")),
   ("year", (" ","(",all-return, "%year-doubling)", ", ", ("author","title","publisher"), "%year-doubling).")),
@@ -523,6 +528,7 @@
 
 #let bibtex-inbook-ja = (
   ("author", (none, "", author-set, "", ", ", (), ".")),
+  ("editor", (none, "", author-set, "編", ", ", (), ".")),
   ("title", (none, "「", all-return, "」, ", " ", (), ".")),
   ("publisher", (none, "", all-return, "", ", ", (), ".")),
   ("year", (" ","(",all-return, "%year-doubling)", ", ", ("author","title","publisher"), "%year-doubling).")),
@@ -681,7 +687,7 @@
 )
 
 #let bibtex-proceedings-en = (
-  ("editor", (none, "", author-set, "", ", ", (), ".")),
+  ("editor", (none, "", author-set, " ed.", ", ", (), ".")),
   ("title", (none, "\"", title-en, ",\"", " ", (), ".")),
   ("publisher", (none, "", all-emph, "", ", ", (), ".")),
   ("year", (" ","(",all-return, "%year-doubling)", ", ", ("editor","title","publisher"), "%year-doubling).")),
@@ -691,7 +697,7 @@
 )
 
 #let bibtex-proceedings-ja = (
-  ("editor", (none, "", author-set, "", ", ", (), ".")),
+  ("editor", (none, "", author-set, "編", ", ", (), ".")),
   ("title", (none, "「", all-return, "」, ", " ", (), ".")),
   ("publisher", (none, "", all-return, "", ", ", (), ".")),
   ("year", (" ","(",all-return, "%year-doubling)", ", ", ("editor","title","publisher"), "%year-doubling).")),
@@ -772,7 +778,10 @@
   bibtex-unpublished-en: bibtex-unpublished-en,
   bibtex-unpublished-ja: bibtex-unpublished-ja,
 )
-//=====================================
+
+// #citep() の全角括弧版：……が報告されている（Matsukawa, 2023）．
+#let citepj = bib-style.bib-cite-func.with(bib-cite: ([（], bib-citep-default, [; ], [）]))
+// =================================================================
 
 
 //========== showybox の設定 ============
