@@ -863,6 +863,10 @@ Typst でも `bib` ファイルを使用して文献リストを自動で作成�
 <ssec:bib-cite>
 
 文献を文章中で引用する際の主なコマンドは以下の通りです．
+Harvard 方式の場合，`#citet()`, `#citep()`, `#citepj()` コマンドをよく使うと思います．
+#link("https://typst.app/universe/package/enja-bib/")[`enja-bib`] パッケージでは `#citepj()` コマンドが存在しません．
+`#citepj()` コマンドはこの学位論文テンプレート独自のコマンドです．
+`#citep()` で出力される括弧が半角括弧であるため，和文中で全角括弧に切り替えたい場合は `#citepj()` を使うとよいでしょう．
 
 #showybox(
   frame: bluebox,
@@ -882,6 +886,8 @@ Typst でも `bib` ファイルを使用して文献リストを自動で作成�
         [出力], [#citet(<Reynolds:PhilTransRoySoc1883>)],
         [コマンド], [`#citep(<Reynolds:PhilTransRoySoc1883>)`],
         [出力], [#citep(<Reynolds:PhilTransRoySoc1883>)],
+        [コマンド], [`#citepj(<Reynolds:PhilTransRoySoc1883>)`],
+        [出力], [#citepj(<Reynolds:PhilTransRoySoc1883>)],
         [コマンド], [`@Reynolds:PhilTransRoySoc1883,@Matsukawa:PoF2022`],
         [出力], [@Reynolds:PhilTransRoySoc1883,@Matsukawa:PoF2022],
         [コマンド], [`#citen(<Reynolds:PhilTransRoySoc1883>,<Matsukawa:PoF2022>)`],
@@ -890,6 +896,8 @@ Typst でも `bib` ファイルを使用して文献リストを自動で作成�
         [出力], [#citet(<Reynolds:PhilTransRoySoc1883>,<Matsukawa:PoF2022>)],
         [コマンド], [`#citep(<Reynolds:PhilTransRoySoc1883>,<Matsukawa:PoF2022>)`],
         [出力], [#citep(<Reynolds:PhilTransRoySoc1883>,<Matsukawa:PoF2022>)],
+        [コマンド], [`#citepj(<Reynolds:PhilTransRoySoc1883>,<Matsukawa:PoF2022>)`],
+        [出力], [#citepj(<Reynolds:PhilTransRoySoc1883>,<Matsukawa:PoF2022>)],
         table.hline(),
       )
     ]
